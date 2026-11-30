@@ -1,0 +1,403 @@
+{
+ "_about": {
+  "what": "Every number on the DiffNeuSim project page, as the page shows it, with where the paper states it.",
+  "fields": "value: the text on the page; context: what it measures; ref: the paper's figure, or its section and subsection"
+ },
+ "numbers": {
+  "muscles": {
+   "value": "356",
+   "context": "Hill-type muscles",
+   "ref": "Abstract"
+  },
+  "links": {
+   "value": "65",
+   "context": "single-joint links of the full-body model",
+   "ref": "Results, DiffNeuSim overview and performance"
+  },
+  "dofs": {
+   "value": "37",
+   "context": "degrees of freedom of the full-body model",
+   "ref": "Results, DiffNeuSim overview and performance"
+  },
+  "reduced_muscles": {
+   "value": "290",
+   "context": "trunk and lower-limb muscles of the reduced model",
+   "ref": "Results, DiffNeuSim overview and performance"
+  },
+  "reduced_links": {
+   "value": "29",
+   "context": "single-joint links of the reduced model",
+   "ref": "Results, DiffNeuSim overview and performance"
+  },
+  "reduced_dofs": {
+   "value": "23",
+   "context": "degrees of freedom of the reduced model",
+   "ref": "Results, DiffNeuSim overview and performance"
+  },
+  "worlds": {
+   "value": "4,096",
+   "context": "parallel worlds",
+   "ref": "Abstract"
+  },
+  "physics_dt_ms": {
+   "value": "2",
+   "context": "ms physics time step",
+   "ref": "Methods, Extensions to skeletal dynamics"
+  },
+  "rtf_forward": {
+   "value": "8,800",
+   "context": "times real time in aggregate",
+   "ref": "Abstract"
+  },
+  "rtf_gradient": {
+   "value": "3,800",
+   "context": "times real time with gradients",
+   "ref": "Abstract"
+  },
+  "steps_forward_M": {
+   "value": "0.88",
+   "context": "million environment steps per second",
+   "ref": "Results, DiffNeuSim overview and performance"
+  },
+  "steps_gradient_M": {
+   "value": "0.38",
+   "context": "million environment steps per second with gradients",
+   "ref": "Results, DiffNeuSim overview and performance"
+  },
+  "x_mjw_forward": {
+   "value": "37",
+   "context": "times MuJoCo Warp's forward throughput",
+   "ref": "Results, DiffNeuSim overview and performance"
+  },
+  "x_mjw_gradient": {
+   "value": "16",
+   "context": "times MuJoCo Warp's forward throughput, with gradients",
+   "ref": "Results, DiffNeuSim overview and performance"
+  },
+  "grad_err_1": {
+   "value": "10⁻⁵",
+   "context": "order of the median relative gradient error over one environment step",
+   "ref": "Results, DiffNeuSim overview and performance"
+  },
+  "grad_err_16": {
+   "value": "10⁻⁴",
+   "context": "bound on the median relative gradient error over sixteen steps",
+   "ref": "Results, DiffNeuSim overview and performance"
+  },
+  "env_step_ms": {
+   "value": "10",
+   "context": "ms environment step",
+   "ref": "Methods, Extensions to skeletal dynamics"
+  },
+  "warp_threads": {
+   "value": "32",
+   "context": "threads per simulated world (one warp)",
+   "ref": "Methods, GPU-accelerated differentiable simulation architecture"
+  },
+  "fibre_iters": {
+   "value": "six",
+   "context": "Newton iterations of the fibre equilibrium during training",
+   "ref": "Methods, Elastic-tendon muscle dynamics"
+  },
+  "oneclip_learned": {
+   "value": "14",
+   "context": "motions learned from scratch",
+   "ref": "Results, Individual-motion imitation learning"
+  },
+  "oneclip_tested": {
+   "value": "20",
+   "context": "motions tested",
+   "ref": "Results, Individual-motion imitation learning"
+  },
+  "oneclip_mean_s": {
+   "value": "77",
+   "context": "s average training time per successful motion",
+   "ref": "Results, Individual-motion imitation learning"
+  },
+  "oneclip_site_cm": {
+   "value": "5.3",
+   "context": "cm mean site error",
+   "ref": "Results, Individual-motion imitation learning"
+  },
+  "kit_train": {
+   "value": "972",
+   "context": "training clips",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "kit_heldout": {
+   "value": "108",
+   "context": "held-out clips",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "kit_return": {
+   "value": "0.83",
+   "context": "mean held-out return",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "kit_return_min": {
+   "value": "9.1",
+   "context": "min to the held-out return",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "msm_return_min": {
+   "value": "17.8",
+   "context": "min for muscle-supermimic to the same return",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "kit_success_mean": {
+   "value": "91.6",
+   "context": "% mean success of three policies",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "kit_success_mean_min": {
+   "value": "12",
+   "context": "min of training for the three-policy result",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "kit_site_cm": {
+   "value": "2.28",
+   "context": "cm mean site error",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "kit_success_best": {
+   "value": "93.5",
+   "context": "% success on held-out clips",
+   "ref": "Abstract"
+  },
+  "kit_success_best_min": {
+   "value": "14.2",
+   "context": "min of training",
+   "ref": "Abstract"
+  },
+  "mm_success": {
+   "value": "92.62",
+   "context": "% MuscleMimic's reported success",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "mm_steps_B": {
+   "value": "15.87",
+   "context": "billion environment steps (MuscleMimic)",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "mm_gpu_hours": {
+   "value": "320",
+   "context": "GPU-hours, estimated (MuscleMimic)",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "speedup_mm": {
+   "value": "1,300",
+   "context": "-fold estimated speedup in training",
+   "ref": "Abstract"
+  },
+  "spec_dance_min": {
+   "value": "6.0",
+   "context": "min fine-tuning, dance into a jump",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "spec_pickup_min": {
+   "value": "9.5",
+   "context": "min fine-tuning, pick-up",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "spec_handstand_min": {
+   "value": "68.4",
+   "context": "min fine-tuning, handstand kick-up",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "spec_kick_h": {
+   "value": "2.4",
+   "context": "h fine-tuning, 360-degree jumping kick",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "spec_kick_epochs": {
+   "value": "7,620",
+   "context": "epochs, 360-degree jumping kick",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "spec_site_cm": {
+   "value": "3.0",
+   "context": "cm mean site error of the four specialists",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "mm_finetune_gpu_hours": {
+   "value": "20",
+   "context": "GPU-hours, estimated MuscleMimic fine-tuning",
+   "ref": "Results, Generalist imitation learning and specialist fine-tuning"
+  },
+  "mlp_units": {
+   "value": "1,024, 1,024 and 512",
+   "context": "hidden units of the actor, shared by all muscle-driven tasks",
+   "ref": "Results, Learning muscle-driven movement"
+  },
+  "walk_train_min": {
+   "value": "17.5",
+   "context": "min to train walking",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "run_train_min": {
+   "value": "30",
+   "context": "min to train running at 2.9 m/s",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "run_train_speed": {
+   "value": "2.9",
+   "context": "m/s, the running speed whose training time is given",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "reward_candidates": {
+   "value": "42",
+   "context": "reward candidates in the LLM-assisted search",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "search_hours": {
+   "value": "11",
+   "context": "hours for the 42 reward settings",
+   "ref": "Discussion"
+  },
+  "speed_cmd_lo": {
+   "value": "0.7",
+   "context": "m/s, lowest commanded speed",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "speed_cmd_hi": {
+   "value": "4.0",
+   "context": "m/s, highest commanded speed",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "walk_range": {
+   "value": "0.63–2.13",
+   "context": "m/s walking range",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "run_range": {
+   "value": "1.65–3.16",
+   "context": "m/s running and running-like range",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "cot_opt": {
+   "value": "1.61",
+   "context": "m/s energetically optimal walking speed",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "cot_cross": {
+   "value": "2.15",
+   "context": "m/s where the walking and running fits cross",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "walk_cmd": {
+   "value": "1.3",
+   "context": "m/s commanded walking speed",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "walk_speed": {
+   "value": "1.22",
+   "context": "m/s average walking speed",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "walk_cadence": {
+   "value": "117",
+   "context": "steps per minute",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "walk_stride": {
+   "value": "1.25",
+   "context": "m stride length",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "run_flight_max": {
+   "value": "4.86",
+   "context": "m/s, fastest running with flight phases",
+   "ref": "Results, Task-driven predictive policies for walking and running"
+  },
+  "sprint_elastic": {
+   "value": "7.22",
+   "context": "m/s sprint, elastic tendons",
+   "ref": "Results, Effects of tendon elasticity on predicted movement"
+  },
+  "sprint_rigid": {
+   "value": "5.61",
+   "context": "m/s sprint, rigid tendons",
+   "ref": "Results, Effects of tendon elasticity on predicted movement"
+  },
+  "jump_elastic": {
+   "value": "0.536",
+   "context": "m jump (centre-of-mass rise), elastic tendons, best of three runs",
+   "ref": "Results, Effects of tendon elasticity on predicted movement"
+  },
+  "jump_rigid": {
+   "value": "0.413",
+   "context": "m jump (centre-of-mass rise), rigid tendons, best of three runs",
+   "ref": "Results, Effects of tendon elasticity on predicted movement"
+  },
+  "cadence_rigid": {
+   "value": "103",
+   "context": "steps/min, rigid tendons",
+   "ref": "Results, Effects of tendon elasticity on predicted movement"
+  },
+  "cadence_elastic": {
+   "value": "117",
+   "context": "steps/min, elastic tendons",
+   "ref": "Results, Effects of tendon elasticity on predicted movement"
+  },
+  "stride_rigid": {
+   "value": "1.44",
+   "context": "m stride, rigid tendons",
+   "ref": "Results, Effects of tendon elasticity on predicted movement"
+  },
+  "stride_elastic": {
+   "value": "1.25",
+   "context": "m stride, elastic tendons",
+   "ref": "Results, Effects of tendon elasticity on predicted movement"
+  },
+  "knee_limit_pct": {
+   "value": "45",
+   "context": "% of the gait cycle at the knee extension limit, rigid tendons",
+   "ref": "Results, Effects of tendon elasticity on predicted movement"
+  },
+  "g1_ctrl_ms": {
+   "value": "20",
+   "context": "ms control step",
+   "ref": "Results, Agreement with MuJoCo on the Unitree G1"
+  },
+  "g1_replay_s": {
+   "value": "3",
+   "context": "s open-loop replay",
+   "ref": "Results, Agreement with MuJoCo on the Unitree G1"
+  },
+  "g1_root_mm": {
+   "value": "0.31",
+   "context": "mm median root gap after the open-loop replay",
+   "ref": "Results, Agreement with MuJoCo on the Unitree G1"
+  },
+  "g1_root_max_mm": {
+   "value": "0.72",
+   "context": "mm largest root gap after the open-loop replay",
+   "ref": "Results, Agreement with MuJoCo on the Unitree G1"
+  },
+  "g1_episodes": {
+   "value": "32",
+   "context": "episodes completed in MuJoCo by each policy",
+   "ref": "Results, Agreement with MuJoCo on the Unitree G1"
+  },
+  "g1_fwd_ms": {
+   "value": "1.21",
+   "context": "ms per G1 step, forward",
+   "ref": "Results, Agreement with MuJoCo on the Unitree G1"
+  },
+  "g1_grad_ms": {
+   "value": "1.86",
+   "context": "ms per G1 step, with gradients",
+   "ref": "Results, Agreement with MuJoCo on the Unitree G1"
+  },
+  "nabla_fwd_ms": {
+   "value": "1.29",
+   "context": "ms per G1 step, NablaEngine forward",
+   "ref": "Results, Agreement with MuJoCo on the Unitree G1"
+  },
+  "nabla_grad_ms": {
+   "value": "1.95",
+   "context": "ms per G1 step, NablaEngine with gradients",
+   "ref": "Results, Agreement with MuJoCo on the Unitree G1"
+  }
+ }
+}

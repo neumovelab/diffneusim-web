@@ -1,0 +1,239 @@
+DiffNeuSim project page: the data of the 3D viewer
+Copyright 2026 The DiffNeuSim Authors
+
+THE BODY DATA AND BONE MESHES IN THIS FOLDER DERIVE FROM DIFFNEUSIM'S SHIPPED
+MUSCULOSKELETAL BODIES AND ARE FOR NON-COMMERCIAL USE ONLY.
+
+
+1. What is here
+---------------
+
+- body_b290.json, body_b356.json, body_b356r.json: the kinematic tree, the
+  muscle path points and the muscle volumes of three bodies shipped with
+  DiffNeuSim (https://github.com/neumovelab/diffneusim at commit
+  1f6616a71e4beafbc40a06c5d86406a7a32753d9; each body file's sha256 matches
+  that release's diffneusim/models/MANIFEST.toml): the 290-muscle body with
+  elastic tendons, and the 356-muscle body with elastic and with rigid
+  tendons (Millard 2013 muscle model).
+- meshes.bin: the 70 render meshes of those bodies
+  (diffneusim/models/fullbody_meshes/ at the same commit), re-encoded for the
+  web: each mesh's repeated vertices are merged, its vertex positions are
+  quantised to 16 bits over its bounding box (at most 0.01 mm from the
+  original), and the meshes are packed into one file. Nothing else changed.
+- clips/*.bin and clips.json: recorded rollouts of the paper's policies on
+  those bodies (joint coordinates, muscle activations and fibre lengths,
+  quantised for the web). No reference or motion-capture data is included.
+
+
+2. Terms
+--------
+
+The bodies are converted from the MuJoCo MyoFullBody model of MuscleMimic
+Models (musclemimic-models 1.0.5, Apache License, Version 2.0), which builds
+on MyoSuite and myo_sim, which in turn were converted from the OpenSim models
+below. The most restrictive of these, MoBL-ARMS (BSD 3-Clause, non-commercial),
+applies to every shipped body and to every file derived from one (DiffNeuSim
+NOTICE, section 2), so to the files in this folder. Commercial use requires a
+commercial licence from the MoBL-ARMS copyright holders.
+
+Use of these bodies must be acknowledged by citing:
+  Saul KR, Hu X, Goehler CM, Vidt ME, Daly M, Velisar A, Murray WM.
+  Benchmarking of dynamic simulation predictions in two software platforms
+  using an upper limb musculoskeletal model. Computer Methods in Biomechanics
+  and Biomedical Engineering 18(13):1445-1458, 2015.
+  doi:10.1080/10255842.2014.916698
+  McFarland DC, McCain EM, Poppo MN, Saul KR. Spatial dependency of
+  glenohumeral joint stability during dynamic unimanual and bimanual pushing
+  and pulling. Journal of Biomechanical Engineering 141(5):051006, 2019.
+  doi:10.1115/1.4043035
+  McFarland DC, Binder-Markey BI, Nichols JA, Wohlman SJ, de Bruin M, Murray
+  WM. A musculoskeletal model of the hand and wrist capable of simulating
+  functional tasks. bioRxiv 2021, doi:10.1101/2021.12.28.474357; IEEE
+  Transactions on Biomedical Engineering 70(5):1424-1435, 2023.
+  doi:10.1109/TBME.2022.3217722
+
+Sources (the licence texts are in LICENSES/):
+
+a) Rajagopal et al. 2016 full-body gait model (https://simtk.org/projects/full_body),
+   MIT, Copyright (c) 2015, Stanford University; with the changes of Lai et
+   al. 2017 (https://simtk.org/projects/model-high-flex, MIT, Copyright (c)
+   2016, Stanford University) and Uhlrich et al. 2022
+   (https://simtk.org/projects/fbmodpassivecal, MIT, Copyright (c) 2020,
+   Stanford University). Every body: the leg muscles, legs and pelvis.
+   LICENSES/MIT-Rajagopal2016-full_body.txt, MIT-Lai2017-model-high-flex.txt,
+   MIT-Uhlrich2022-fbmodpassivecal.txt
+b) Christophy et al. 2012 lumbar spine model (https://simtk.org/projects/lumbarspine),
+   MIT, Copyright (c) 2010, University of California at Berkeley. Every body:
+   the trunk muscles and lumbar spine. LICENSES/MIT-Christophy2012-lumbarspine.txt
+c) MoBL-ARMS upper limb model (https://simtk.org/projects/upexdyn),
+   Copyright (c) 2014-present, North Carolina State University, Northwestern
+   University, Rehabilitation Institute of Chicago, Valparaiso University,
+   Wake Forest University, Stanford University and VA HCS. BSD 3-Clause,
+   solely for non-commercial purposes. The 356-muscle bodies: the arm muscles,
+   arm and hand skeleton, paths and inertias; the 290-muscle body: the welded
+   arm and hand bodies' mass, centre of mass and inertia.
+   LICENSES/LicenseRef-BSD-3-Clause-NC-MoBL-ARMS.txt
+d) ARMS Lab hand and wrist model 4.3 (https://simtk.org/projects/arms_hand_model),
+   Copyright (c) 2021-present, Northwestern University, Shirley Ryan
+   AbilityLab, Drexel University, University of Florida, and Edward Hines VA
+   Medical Center. BSD 3-Clause, solely for non-commercial purposes. The
+   356-muscle bodies: 14 forearm muscle parameters.
+   LICENSES/LicenseRef-BSD-3-Clause-NC-ARMS-hand-wrist-4.3.txt
+e) 2nd-Hand finger model, Lee et al. 2015 (https://simtk.org/projects/hand_muscle),
+   MIT, Copyright (c) 2015, Stanford University. The hand bone geometry, and
+   the thorax mesh. LICENSES/MIT-Lee2015-hand_muscle.txt
+f) OpenSim Models and Examples, bone geometry (https://simtk.org/projects/opensim),
+   CC BY 3.0, Copyright (C) 2013 Stanford University. The meshes listed as
+   OpenSim geometry in section 3. LICENSES/CC-BY-3.0-OpenSim-geometry.txt
+g) MyoSuite (https://github.com/MyoHub/myosuite), myo_sim
+   (https://github.com/MyoHub/myo_sim) and MuscleMimic Models
+   (https://github.com/amathislab/musclemimic_models, v1.0.5), Apache License,
+   Version 2.0. LICENSES/Apache-2.0.txt; their NOTICE is reproduced in
+   section 4.
+
+The full notice, with every component of the simulator:
+https://github.com/neumovelab/diffneusim/blob/main/NOTICE
+
+
+3. The meshes' notice (diffneusim/models/fullbody_meshes/NOTICE at 1f6616a, reproduced verbatim)
+-------------------------------------------------------------------------------------------------
+
+In it, "this folder" is diffneusim/models/fullbody_meshes/, "the top-level NOTICE" is DiffNeuSim's, and
+LICENSES/ holds the same files as LICENSES/ here. clips.json names each mesh in meshes.bin by its file name.
+
+The render meshes in this folder (visual only: no simulation result depends on them) and the licence of each file.
+The sources are listed in the top-level NOTICE, section 2; the licence texts are in LICENSES/.
+
+1. thorax.stl: converted from OpenSim's thorax.vtp as distributed in the 2nd-Hand finger model package (Lee et al. 2015,
+   https://simtk.org/projects/hand_muscle). MIT, Copyright (c) 2015, Stanford University; licence text:
+   LICENSES/MIT-Lee2015-hand_muscle.txt. It is not taken from the MoBL-ARMS distribution.
+
+The other 69 files are byte-identical (sha256) to the meshes of MuscleMimic Models (musclemimic-models 1.0.5, Apache License,
+Version 2.0; NOTICE section 2g). MuscleMimic Models takes them from myo_sim; their licence follows the OpenSim source:
+
+2. OpenSim geometry, 41 files: a file of the same bone name is in OpenSim's Geometry/ folder (opensim-org/opensim-models;
+   clavicle and scapula as r_clavicle / r_scapula). CC BY 3.0, Copyright (C) 2013 Stanford University, OpenSim Models and
+   Examples (https://simtk.org/projects/opensim); licence text: LICENSES/CC-BY-3.0-OpenSim-geometry.txt. Adaptations: the
+   left-side files are mirrors of the right-side ones (MuscleMimic Models' NOTICE), and the files are STL conversions of
+   OpenSim's .vtp geometry.
+  clavicle.stl, hat_jaw.stl, hat_skull.stl, humerus.stl, l_bofoot.stl, l_femur.stl, l_fibula.stl,
+  l_foot.stl, l_patella.stl, l_pelvis.stl, l_talus.stl, l_tibia.stl, lumbar1.stl, lumbar2.stl,
+  lumbar3.stl, lumbar4.stl, lumbar5.stl, r_bofoot.stl, r_femur.stl, r_fibula.stl, r_foot.stl,
+  r_patella.stl, r_pelvis.stl, r_talus.stl, r_tibia.stl, radius.stl, sacrum.stl, scapula.stl,
+  thoracic10_s.stl, thoracic11_s.stl, thoracic12_s.stl, thoracic1_s.stl, thoracic2_s.stl,
+  thoracic3_s.stl, thoracic4_s.stl, thoracic5_s.stl, thoracic6_s.stl, thoracic7_s.stl,
+  thoracic8_s.stl, thoracic9_s.stl, ulna.stl
+
+3. Hand and neck bones, 28 files: their upstream package is not confirmed (the SimTK downloads that would show it need a log-in).
+   OpenSim's Geometry/ holds files named arm_r_<name>.vtp for the 27 hand bones (a name match only, the content was not
+   compared); hat_cervical matches no OpenSim file. Until their source is confirmed they are treated as non-commercial with the bodies:
+   the MoBL-ARMS terms (NOTICE section 2c; LICENSES/LicenseRef-BSD-3-Clause-NC-MoBL-ARMS.txt) apply.
+  1mc.stl, 2distph.stl, 2mc.stl, 2midph.stl, 2proxph.stl, 3distph.stl, 3mc.stl, 3midph.stl,
+  3proxph.stl, 4distph.stl, 4mc.stl, 4midph.stl, 4proxph.stl, 5distph.stl, 5mc.stl, 5midph.stl,
+  5proxph.stl, capitate.stl, hamate.stl, lunate.stl, pisiform.stl, scaphoid.stl, thumbdist.stl,
+  thumbprox.stl, trapezium.stl, trapezoid.stl, triquetrum.stl, hat_cervical.stl
+
+
+4. MuscleMimic Models NOTICE (as reproduced in DiffNeuSim's NOTICE, section 5)
+-------------------------------------------------------------------------------
+
+Upstream (musclemimic-models 1.0.5) joins "foot, patella" and "both R and L"
+in the leg bones line with a dash; here that line reads "foot and patella,
+both R and L". Everything else is as upstream.
+
+MuscleMimic Models
+Copyright 2026 MuscleMimic Team
+
+This product includes software and model assets derived from the following
+third-party projects. We gratefully acknowledge their contributions.
+
+================================================================================
+
+1. MyoSuite
+   Source:  https://github.com/MyoHub/myosuite
+   License: Apache License 2.0
+   Copyright: 2020-2024 Vikash Kumar, Vittorio Caggiano, and contributors
+
+2. MyoSim (myo_sim)
+   Source:  https://github.com/MyoHub/myo_sim
+   License: Apache License 2.0
+   Copyright: 2020-2024 Vikash Kumar, Vittorio Caggiano, Huawei Wang, and contributors
+
+   MyoSim provides the foundational musculoskeletal models (MyoArm, MyoLegs,
+   MyoTorso, MyoHand, MyoHead) that MuscleMimic Models builds upon. These
+   models were originally converted from OpenSim to MuJoCo format by the
+   MyoSuite team.
+
+   The upstream OpenSim model sources and their respective licenses are:
+
+   a) Rajagopal Full Body Gait Model (used in MyoLegs)
+      Source:  https://simtk.org/projects/full_body
+      License: MIT
+      Citation: Rajagopal et al. (2016), "Full-body musculoskeletal model for
+                muscle-driven simulation of human gait", IEEE Trans Biomed Eng.
+
+   b) MoBL-ARMS Upper Extremity Model (used in MyoArm / MyoHand)
+      Source:  https://simtk.org/projects/upexdyn
+      License: BSD 3-Clause with Non-Commercial restriction
+      Copyright: 2014-present NC State University, Northwestern University,
+                 Rehabilitation Institute of Chicago, Valparaiso University,
+                 Wake Forest University, Stanford University, VA HCS
+      Note:    The MoBL-ARMS model definition was released "solely for
+               non-commercial purposes (including research, academic, evaluation
+               and personal uses)." The standard OpenSim bone geometry meshes
+               used by this model are shared infrastructure distributed under
+               CC BY 3.0 by the OpenSim project.
+      Citation: Saul et al. (2015), "Benchmarking of dynamic simulation
+                predictions in two software platforms using an upper limb
+                musculoskeletal model", Comput Methods Biomech Biomed Engin.
+
+   c) 2nd-Hand Finger Model (used in MyoHand)
+      Source:  https://simtk.org/projects/hand_muscle
+      License: MIT
+      Citation: McFarland et al. (2019)
+
+   d) Constrained Lumbar Spine Model (used in MyoTorso)
+      Source:  https://simtk.org/projects/lumbarspine
+      License: MIT
+      Citation: Bruno et al. (2015)
+
+3. MuJoCo
+   Source:  https://github.com/google-deepmind/mujoco
+   License: Apache License 2.0
+   Copyright: 2021 DeepMind Technologies Limited
+
+================================================================================
+
+Asset Provenance Summary
+------------------------
+
+All mesh files (STL) distributed in this package are sourced exclusively from
+the MyoHub/myo_sim repository (Apache License 2.0). Left-side variants (_l)
+were generated by mirroring the corresponding right-side myo_sim meshes on the
+Z axis.
+
+  model/meshes/
+    Arm & hand bones    -> myo_sim (see 2 above)
+      Right-side: directly from myo_sim
+      Left-side (_l): Z-axis mirror of myo_sim right-side meshes
+
+    Leg bones           -> myo_sim (see 2 above)
+      (pelvis, femur, tibia, fibula, talus, foot and patella, both R and L)
+
+    Torso/spine bones   -> myo_sim (see 2 above)
+      (sacrum, lumbar1-5, thoracic1_s-12_s, thorax)
+
+    Head bones          -> myo_sim (see 2 above)
+      (hat_cervical, hat_jaw, hat_skull)
+
+================================================================================
+
+Modifications from upstream MyoSuite/myo_sim models:
+
+  - Corrected left-right limb asymmetries in joint definitions and muscle paths
+  - Fixed muscle-jumping behaviors at joint limits
+  - Combined MyoArm, MyoLegs, MyoTorso, and MyoHead into unified full-body
+    (MyoFullBody) and bimanual (BimanualMuscle) configurations
+  - Added explicit collision pairs for self-contact (leg-leg, arm-leg, etc.)
+  - Refined muscle attachment sites based on cadaver and MRI validation data
+  - Generated left-side mirror variants (_l) from myo_sim right-side meshes

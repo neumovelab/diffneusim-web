@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DiffNeuSim: A Differentiable Neuromechanical Simulator for Full-Body Musculoskeletal Motion</title>
+<link rel="canonical" href="https://diffneusim.neumove.org/">
+<meta name="description" content="Hyoungseo Son and Seungmoon Song. DiffNeuSim, a GPU-accelerated differentiable simulator of full-body musculoskeletal dynamics with 356 Hill-type muscles, elastic tendons, skeletal dynamics and ground contact.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101211" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://diffneusim.neumove.org/">
+<meta property="og:site_name" content="DiffNeuSim">
+<meta property="og:title" content="DiffNeuSim: A Differentiable Neuromechanical Simulator for Full-Body Musculoskeletal Motion">
+<meta property="og:description" content="We present DiffNeuSim, a GPU-accelerated differentiable simulator of full-body musculoskeletal dynamics with 356 Hill-type muscles, elastic tendons, skeletal dynamics and ground contact.">
+<meta property="og:image" content="https://diffneusim.neumove.org/media/share/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The full-body musculoskeletal model with its muscles coloured by activation, on a light floor.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://diffneusim.neumove.org/media/share/og.jpg">
+<meta name="twitter:image:alt" content="The full-body musculoskeletal model with its muscles coloured by activation, on a light floor.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="wm" href="#top" aria-label="DiffNeuSim, back to top">Diff<b>Neu</b>Sim</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#abstract">Abstract</a>
+      <a href="#overview">Overview</a>
+      <a href="#imitation">Imitation</a>
+      <a href="#locomotion">Walking and running</a>
+      <a href="#gait">Walking gait</a>
+      <a href="#tendons">Tendons</a>
+      <a class="nav-3d" href="#rollouts"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9z M2.6 4.9L8 8l5.4-3.1 M8 8v6.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>3D viewer</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+    <div class="nav-act">
+      <a class="pill sm" href="https://github.com/neumovelab/diffneusim">Code</a>
+      <details class="nav-menu">
+        <summary aria-label="Sections menu"><span></span><span></span></summary>
+        <nav aria-label="Sections">
+          <a href="#abstract">Abstract</a>
+          <a href="#overview">Fig. 1, Overview</a>
+          <a href="#imitation">Fig. 2, Imitation learning</a>
+          <a href="#locomotion">Fig. 3, Walking and running</a>
+          <a href="#gait">Fig. 4, Walking gait</a>
+          <a href="#tendons">Fig. 5, Tendon elasticity</a>
+          <a class="nav-3d" href="#rollouts"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9z M2.6 4.9L8 8l5.4-3.1 M8 8v6.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>3D viewer</a>
+          <a href="#bibtex">BibTeX</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Title, authors, links -->
+<section class="hero paper-hero" id="top">
+  <div class="hero-head wrap">
+    <h1 class="ptitle">Diff<b>Neu</b>Sim: A Differentiable Neuromechanical Simulator for Full-Body Musculoskeletal Motion</h1>
+    <p class="authors">Hyoungseo Son and Seungmoon Song<span class="dot" aria-hidden="true"></span>Northeastern University</p>
+    <div class="cta">
+      <span class="cta-pair">
+        <a class="pill dark is-soon" href="#bibtex" aria-describedby="soon-note">Paper <span class="tag">arXiv soon</span></a>
+        <a class="pill" href="https://github.com/neumovelab/diffneusim">Code</a>
+      </span>
+      <span class="cta-pair">
+        <a class="pill" href="https://github.com/neumovelab/diffneusim-experiments">Experiments</a>
+        <a class="pill" href="https://github.com/neumovelab/mujoco-neumove">MuJoCo extension</a>
+      </span>
+      <span class="cta-pair">
+        <a class="pill" href="https://www.youtube.com/watch?v=aaMw1Ycz4FE"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.8 8z" fill="currentColor"/></svg>Video</a>
+        <a class="pill" href="#rollouts"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9z M2.6 4.9L8 8l5.4-3.1 M8 8v6.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>3D viewer</a>
+      </span>
+    </div>
+    <p class="sr-only" id="soon-note">The preprint link will be added on release.</p>
+  </div>
+  <div class="yt wrap" id="video">
+    <!-- The paper video on the lab's YouTube channel, embedded from youtube-nocookie.com in a centred 16:9 frame. -->
+    <div class="yt-slot">
+      <iframe src="https://www.youtube-nocookie.com/embed/aaMw1Ycz4FE" title="DiffNeuSim video on YouTube, with narration"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Abstract (every number from data/numbers.json) -->
+<section class="sec tight" id="abstract" aria-labelledby="abs-h">
+  <div class="wrap narrow abstract">
+    <h2 class="sh" id="abs-h">Abstract</h2>
+    <p>Neuromechanical simulation can advance research in human biomechanics and motor control, but detailed models remain computationally expensive. We present DiffNeuSim, a GPU-accelerated differentiable simulator of full-body musculoskeletal dynamics with <span data-n="muscles">356</span> Hill-type muscles, elastic tendons, skeletal dynamics and ground contact. Across <span data-n="worlds">4,096</span> parallel worlds, one RTX 4090 runs simulations at approximately <span data-n="rtf_forward">8,800</span> times real time in aggregate, or <span data-n="rtf_gradient">3,800</span> times with gradients. We used a common gradient-based policy learning algorithm and neural network architecture across all muscle-driven tasks. Imitation policies learned diverse recorded motions from scratch within minutes, and generalist imitation achieved <span data-n="kit_success_best">93.5</span>% success in <span data-n="kit_success_best_min">14.2</span> min, surpassing a model-free reinforcement learning benchmark with an estimated <span data-n="speedup_mm">1,300</span>-fold training speedup while matching its tracking accuracy. Walking and running emerged within <span data-n="walk_train_min">17.5</span>–<span data-n="run_train_min">30</span> min without prescribed gait patterns or engineered control structures, enabling an LLM-assisted search of <span data-n="reward_candidates">42</span> reward settings within half a day. Predictive locomotion reproduced human-like walking kinematics, kinetics and muscle activations, a U-shaped walking cost-of-transport curve, and near-human optimal walking and energetic crossover speeds. Comparisons with rigid-tendon models highlighted the importance of modelling tendon elasticity for predicting walking gait, sprinting speed and jumping height. DiffNeuSim provides an open-source framework for investigating the biomechanical and neural mechanisms of human movement.</p>
+  </div>
+</section>
+
+<!-- Fig. 1 -->
+<section class="sec tint figsec" id="overview" aria-labelledby="f1-h">
+  <div class="wrap">
+    <p class="kicker">Figure 1</p>
+    <h2 class="hm" id="f1-h">DiffNeuSim overview</h2>
+    <p class="sum">DiffNeuSim simulates and differentiates full-body musculoskeletal movement across thousands of parallel environments on a GPU. At each time step, muscle excitations drive activation and Hill-type muscle–tendon dynamics, generating forces that act on the skeleton through rigid-body dynamics and ground contact. The backward pass propagates derivatives through these processes and across time.</p>
+    <p class="sum">The full-body model has <span data-n="muscles">356</span> muscles, <span data-n="links">65</span> single-joint links and <span data-n="dofs">37</span> degrees of freedom (a); a reduced model has <span data-n="reduced_muscles">290</span> trunk and lower-limb muscles, <span data-n="reduced_links">29</span> single-joint links and <span data-n="reduced_dofs">23</span> degrees of freedom. Across <span data-n="worlds">4,096</span> parallel worlds on one RTX 4090, DiffNeuSim simulated <span data-n="steps_forward_M">0.88</span> million environment steps per second, equivalent to <span data-n="rtf_forward">8,800</span> times real time in aggregate, or <span data-n="steps_gradient_M">0.38</span> million steps per second with gradients (c). Its forward throughput was <span data-n="x_mjw_forward">37</span> times that of MuJoCo Warp simulating MuscleMimic’s rigid-tendon MyoFullBody at the same batch size; even with gradients, DiffNeuSim achieved <span data-n="x_mjw_gradient">16</span> times MuJoCo Warp’s forward throughput.</p>
+    <figure class="pfig">
+      <div class="pfig-plate">
+        <div class="prow">
+          <a href="media/paper/fig1ab.jpg" style="--f:4.847"><img src="media/paper/fig1ab.jpg" width="1939" height="920" loading="lazy" decoding="async" alt="Panels a and b: the full-body musculoskeletal model with its muscle model, force–length and force–velocity curves and foot contact curve against MuJoCo’s default and the human heel pad; and the differentiable rollout, with the forward pass over thousands of worlds and the backward pass reading the stored tape in reverse."></a>
+          <a href="media/paper/fig1c.png" style="--f:2.15"><img src="media/paper/fig1c.png" width="860" height="920" loading="lazy" decoding="async" alt="Panel c: environment steps per second against the number of parallel worlds, for DiffNeuSim forward, DiffNeuSim with gradients and MuJoCo Warp forward."></a>
+        </div>
+      </div>
+      <figcaption><b>Fig. 1 | DiffNeuSim overview.</b> <b>a,</b> Full-body musculoskeletal model with Hill-type muscles and elastic tendons, showing representative muscle force–length and force–velocity relationships and the foot–ground contact model compared with MuJoCo’s default contact and measured human heel-pad mechanics. <b>b,</b> Differentiable simulation and policy learning across parallel environments on a GPU. The backward pass propagates gradients through the simulated dynamics and across time using information stored during the forward pass. <b>c,</b> Simulation throughput with and without gradient computation compared with MuJoCo Warp’s forward simulation on an RTX 4090.<span class="src">Human heel-pad mechanics in a: Wearing et al. (2014).</span></figcaption>
+    </figure>
+    <div class="duo">
+      <figure class="media">
+        <video class="loop" muted playsinline loop preload="none" data-src="media/body/body.mp4" poster="media/body/body.jpg"
+          aria-label="Close-up of the full-body musculoskeletal model in motion, with muscles coloured by activation from light pink to deep red."></video>
+        <figcaption>The full-body model, muscles coloured by activation from light pink (0) to deep red (1).</figcaption>
+      </figure>
+      <figure class="media">
+        <video class="loop" muted playsinline loop preload="none" data-src="media/speed/worlds.mp4" data-src-sm="media/speed/worlds_sm.mp4" poster="media/speed/worlds.jpg"
+          aria-label="A field of thousands of simulated full-body models, each in its own world, with the camera pulling back over the rows."></video>
+        <figcaption>A visualization of the batch size used for the timings, not a recording of a training batch.</figcaption>
+      </figure>
+    </div>
+    <p class="fine">We verified the single-precision gradients against central finite differences of a separate double-precision implementation. With and without ground contact, the median relative errors were on the order of <span data-n="grad_err_1">10⁻⁵</span> over one environment step and remained below <span data-n="grad_err_16">10⁻⁴</span> over sixteen steps.</p>
+
+    <div class="also">
+      <div class="split">
+        <div>
+          <p class="kicker">Results</p>
+          <h3>Agreement with MuJoCo on the Unitree G1</h3>
+          <p>DiffNeuSim’s rigid-body and contact dynamics closely matched those of MuJoCo on the Unitree G1 humanoid robot. From the same state and input, one <span data-n="g1_ctrl_ms">20</span> ms control step left the two simulators’ joint positions within single-precision rounding of each other, with and without ground contact. Replaying the same controls without feedback for <span data-n="g1_replay_s">3</span> s left their root positions a median of <span data-n="g1_root_mm">0.31</span> mm apart (at most <span data-n="g1_root_max_mm">0.72</span> mm).</p>
+          <p>Two policies trained through DiffNeuSim’s gradients to track a side kick without domain randomization completed all <span data-n="g1_episodes">32</span> episodes from perturbed initial states in MuJoCo without modification, with nearly identical tracking errors in the two simulators.</p>
+        </div>
+        <figure class="media">
+          <video class="loop" muted playsinline loop preload="none" data-src="media/g1/g1.mp4" poster="media/g1/g1.jpg"
+            aria-label="A Unitree G1 humanoid performing a side kick, simulated in DiffNeuSim and in MuJoCo side by side and then overlaid."></video>
+          <figcaption>The same side-kick policy in DiffNeuSim and in MuJoCo.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fig. 2 -->
+<section class="sec figsec" id="imitation" aria-labelledby="f2-h">
+  <div class="wrap">
+    <p class="kicker">Figure 2</p>
+    <h2 class="hm" id="f2-h">Individual-motion and generalist imitation learning</h2>
+    <p class="sum">Gradient-based policy learning in DiffNeuSim enabled policies to learn individual motions from scratch within minutes (a). Policies learned <span data-n="oneclip_learned">14</span> of <span data-n="oneclip_tested">20</span> tested motions, with an average training time of <span data-n="oneclip_mean_s">77</span> s per successful motion on an RTX 4090 and a mean site error of <span data-n="oneclip_site_cm">5.3</span> cm at their first successful checkpoints.</p>
+    <p class="sum">Generalist policies trained on MuscleMimic’s imitation-learning benchmark of <span data-n="kit_train">972</span> training and <span data-n="kit_heldout">108</span> held-out clips from the KIT Whole-Body Human Motion Database reached a mean held-out return of <span data-n="kit_return">0.83</span> after <span data-n="kit_return_min">9.1</span> min, approximately twice as fast as muscle-supermimic, which required <span data-n="msm_return_min">17.8</span> min on the same GPU (b). After <span data-n="kit_success_mean_min">12</span> min, the three policies achieved a mean success rate of <span data-n="kit_success_mean">91.6</span>% and a mean site error of <span data-n="kit_site_cm">2.28</span> cm, matching MuscleMimic’s reported site error. With further training, one policy reached <span data-n="kit_success_best">93.5</span>% success after <span data-n="kit_success_best_min">14.2</span> min, exceeding MuscleMimic’s reported <span data-n="mm_success">92.62</span>% after <span data-n="mm_steps_B">15.87</span> billion environment steps, an estimated <span data-n="mm_gpu_hours">320</span> GPU-hours (c).</p>
+    <p class="sum">Specialist policies fine-tuned from the generalist on an H200 reproduced jumps, handstands and aerial rotations at normal muscle strength (d): a dance into a jump after <span data-n="spec_dance_min">6.0</span> min, a pick-up after <span data-n="spec_pickup_min">9.5</span> min and a handstand kick-up after <span data-n="spec_handstand_min">68.4</span> min of fine-tuning, and a kick with a 360° jumping twist after <span data-n="spec_kick_h">2.4</span> h. The four specialists achieved a mean site error of <span data-n="spec_site_cm">3.0</span> cm.</p>
+    <figure class="pfig">
+      <div class="pfig-plate">
+        <div class="pblock">
+          <p class="ph"><b>a</b>One-clip imitation from scratch</p>
+          <a href="media/paper/fig2a.jpg"><img src="media/paper/fig2a.jpg" width="2600" height="818" loading="lazy" decoding="async" alt="Panel a: six motions imitated by individual policies trained from scratch, each labelled with its training time: walking sideways into a run, a crouch-walk with a 180 degree turn, a right turn, walking straight, waving both arms, and walk to run."></a>
+        </div>
+        <div class="prow">
+          <div class="pblock">
+            <p class="ph"><b>b</b>Held-out return</p>
+            <a href="media/paper/fig2b.png"><img src="media/paper/fig2b.png" width="1080" height="740" loading="lazy" decoding="async" alt="Panel b: held-out return against training time, logarithmic, for three DiffNeuSim seeds and muscle-supermimic."></a>
+          </div>
+          <div class="pblock">
+            <p class="ph"><b>c</b>Success on held-out clips</p>
+            <a href="media/paper/fig2c.png"><img src="media/paper/fig2c.png" width="1080" height="740" loading="lazy" decoding="async" alt="Panel c: success rate on held-out clips against training time, logarithmic, for DiffNeuSim and MuscleMimic."></a>
+          </div>
+        </div>
+        <div class="pblock">
+          <p class="ph"><b>d</b>Specialists fine-tuned from the generalist</p>
+          <a href="media/paper/fig2d.jpg"><img src="media/paper/fig2d.jpg" width="2600" height="910" loading="lazy" decoding="async" alt="Panel d: four specialist motions fine-tuned from the generalist, each labelled with its fine-tuning time: a handstand kick-up, a 360 degree jumping kick, a dance jump and a pick-up."></a>
+        </div>
+      </div>
+      <figcaption><b>Fig. 2 | Individual-motion and generalist imitation learning.</b> <b>a,</b> Representative motions imitated by individual policies trained from scratch, with their training times. <b>b,</b> Held-out return of generalist imitation policies as a function of training time, compared with muscle-supermimic’s learned-world-model approach on the same GPU (RTX 4090). Thin lines represent three training seeds and the thick line represents their mean. <b>c,</b> Success rates on held-out locomotion clips compared with MuscleMimic’s reported results under its evaluation protocol. MuscleMimic’s training times are estimated from its reported computational throughput. <b>d,</b> Challenging dynamic motions imitated by specialist policies fine-tuned from a generalist policy, with their fine-tuning times. In <b>a</b> and <b>d</b>, muscles are coloured by activation from light pink (0) to deep red (1).</figcaption>
+    </figure>
+    <div class="trio">
+      <figure class="media">
+        <video class="loop" muted playsinline loop preload="none" data-src="media/imitation/oneclip.mp4" data-src-sm="media/imitation/oneclip_sm.mp4" poster="media/imitation/oneclip.jpg"
+          aria-label="Several full-body models, each imitating a different recorded motion with a policy trained from scratch: walking, crouch-walking, turning and moving backward."></video>
+        <figcaption><b>a</b> Policies trained from scratch, one recorded motion each.</figcaption>
+      </figure>
+      <figure class="media">
+        <video class="loop" muted playsinline loop preload="none" data-src="media/imitation/generalist.mp4" data-src-sm="media/imitation/generalist_sm.mp4" poster="media/imitation/generalist.jpg"
+          aria-label="Many full-body models walking, turning and circling, each tracking a different held-out motion clip with the same generalist policy."></video>
+        <figcaption><b>b, c</b> One generalist policy tracking held-out clips.</figcaption>
+      </figure>
+      <figure class="media">
+        <video class="loop" muted playsinline loop preload="none" data-src="media/imitation/specialists.mp4" data-src-sm="media/imitation/specialists_sm.mp4" poster="media/imitation/specialists.jpg"
+          aria-label="Specialist policies performing a 360 degree jumping kick, a dance into a jump and a handstand."></video>
+        <figcaption><b>d</b> Specialists: a 360° jumping kick, a dance into a jump and a handstand.</figcaption>
+      </figure>
+    </div>
+
+    <div class="also">
+      <div class="split">
+        <div>
+          <p class="kicker">Results</p>
+          <h3>Zero-shot transfer to MuJoCo</h3>
+          <p>We further demonstrated zero-shot transfer of muscle-driven policies, trained in DiffNeuSim without domain randomization, to MuJoCo equipped with our elastic-tendon muscle implementation. The generalist policy achieved nearly identical tracking performance across all <span data-n="kit_heldout">108</span> held-out motions in both simulators, and the specialist policies reproduced challenging dynamic motions after transfer.</p>
+        </div>
+        <figure class="media">
+          <video class="loop" muted playsinline loop preload="none" data-src="media/transfer/ghost.mp4" data-src-sm="media/transfer/ghost_sm.mp4" poster="media/transfer/ghost.jpg"
+            aria-label="The same policies simulated in DiffNeuSim and in MuJoCo. MuJoCo's body is drawn as a translucent red ghost over DiffNeuSim's, and the two move as one."></video>
+          <figcaption>The same policies in DiffNeuSim and in MuJoCo, MuJoCo’s body drawn as a red ghost over DiffNeuSim’s.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fig. 3 -->
+<section class="sec tint figsec" id="locomotion" aria-labelledby="f3-h">
+  <div class="wrap">
+    <p class="kicker">Figure 3</p>
+    <h2 class="hm" id="f3-h">Task-driven predictive walking and running</h2>
+    <p class="sum">Gradient-based policy learning in DiffNeuSim produced sustained walking and running across a range of speeds without engineered control structures or prescribed gait patterns. On one RTX 4090, training with the selected walking reward took about <span data-n="walk_train_min">17.5</span> min and training a running policy at <span data-n="run_train_speed">2.9</span> m/s about <span data-n="run_train_min">30</span> min; the walking policy shown was trained with the same reward on one GPU of a computing cluster. The reward weights were explored through an LLM-assisted heuristic search of <span data-n="reward_candidates">42</span> candidates; keeping the selected reward settings fixed, policies were trained at commanded speeds from <span data-n="speed_cmd_lo">0.7</span> to <span data-n="speed_cmd_hi">4.0</span> m/s with multiple random seeds.</p>
+    <p class="sum">Walking emerged over a speed range of <span data-n="walk_range">0.63–2.13</span> m/s, and running and running-like gaits over <span data-n="run_range">1.65–3.16</span> m/s (a). A quadratic fit to the minimum walking cost of transport predicted an energetically optimal walking speed of <span data-n="cot_opt">1.61</span> m/s, somewhat faster than typical preferred human walking speeds, and the walking and running fits intersected at <span data-n="cot_cross">2.15</span> m/s, near the typical human walk-to-run transition speed. At higher speeds, policies exhibited running with flight phases, reaching <span data-n="run_flight_max">4.86</span> m/s with a minor modification to the reward.</p>
+    <figure class="pfig single">
+      <div class="pfig-plate">
+        <div class="pblock">
+          <p class="ph"><b>a</b>Cost of transport across locomotion speeds</p>
+          <a href="media/paper/fig3a.png"><img src="media/paper/fig3a.png" width="1360" height="940" loading="lazy" decoding="async" alt="Panel a: cost of transport against speed for walking, running and running-like policies, with the fitted curves and human walking and running data on a second axis."></a>
+        </div>
+        <div class="pblock">
+          <p class="ph"><b>b</b>Predicted walking and running gaits</p>
+          <a class="strobe" href="media/paper/fig3b_walk.jpg"><img src="media/paper/fig3b_walk.jpg" width="1142" height="580" loading="lazy" decoding="async" alt="Stroboscopic view of the predicted walking gait: successive poses of one model spaced along the ground."></a>
+          <p class="plabel">walking</p>
+          <a class="strobe" href="media/paper/fig3b_run.jpg"><img src="media/paper/fig3b_run.jpg" width="1104" height="524" loading="lazy" decoding="async" alt="Stroboscopic view of the predicted running gait: successive poses with longer strides and flight phases."></a>
+          <p class="plabel">running</p>
+        </div>
+      </div>
+      <figcaption><b>Fig. 3 | Task-driven predictive walking and running.</b> <b>a,</b> Metabolic cost of transport as a function of locomotion speed. Filled circles represent walking policies, open circles represent running policies with flight phases, and open circles with a central dot represent running-like policies without flight phases. Green curves represent a quadratic fit to the lowest walking costs and a linear fit to the costs of running and running-like gaits. Grey curves represent human walking and running data (Ralston 1958; Batliner et al. 2018), plotted against the right vertical axis. <b>b,</b> Stroboscopic visualization of representative walking and running gaits learned through DiffNeuSim’s gradients.</figcaption>
+    </figure>
+    <div class="duo">
+      <figure class="media">
+        <video class="loop" muted playsinline loop preload="none" data-src="media/predictive/speeds.mp4" data-src-sm="media/predictive/speeds_sm.mp4" poster="media/predictive/speeds.jpg"
+          aria-label="A line of models, each trained for a different commanded speed, from a slow walk to a run."></video>
+        <figcaption>One policy per commanded speed, from a slow walk to a run.</figcaption>
+      </figure>
+      <figure class="media">
+        <video class="loop" muted playsinline loop preload="none" data-src="media/predictive/run.mp4" poster="media/predictive/run.jpg"
+          aria-label="The predictive running policy running with a flight phase."></video>
+        <figcaption>The predictive running policy, with flight phases.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Fig. 4 -->
+<section class="sec figsec" id="gait" aria-labelledby="f4-h">
+  <div class="wrap">
+    <p class="kicker">Figure 4</p>
+    <h2 class="hm" id="f4-h">Predicted walking gait</h2>
+    <p class="sum">The predictive walking policy reproduced key features of human walking at a typical walking speed, with overall agreement comparable to that of established biologically inspired control models. At a commanded speed of <span data-n="walk_cmd">1.3</span> m/s, the policy walked at an average speed of <span data-n="walk_speed">1.22</span> m/s, with <span data-n="walk_cadence">117</span> steps per minute and a stride length of <span data-n="walk_stride">1.25</span> m. Its joint kinematics, ground reaction forces, joint moments and muscle activations broadly agreed with human walking data (a).</p>
+    <p class="sum">The aggregate errors were comparable to those of the best-performing biologically inspired control models, with lower errors in kinetics and muscle activations than those of all four previously reported controllers (b). However, the policy exhibited insufficient knee flexion during early stance and excessive flexion during mid-stance, accompanied by almost no activation of the vasti, the primary knee extensors.</p>
+    <figure class="pfig">
+      <div class="pfig-plate">
+        <a href="media/paper/fig4.png"><img src="media/paper/fig4.png" width="2600" height="2500" loading="lazy" decoding="async" alt="Predicted walking gait against human data: trunk and joint angles, ground reaction forces, joint moments and muscle activations over the gait cycle for twelve walking policies, and the summed errors of DiffNeuSim and four biologically inspired control models."></a>
+      </div>
+      <figcaption><b>Fig. 4 | Predicted walking gait.</b> <b>a,</b> Predicted walking gait of DiffNeuSim compared with human data, including joint kinematics, ground reaction forces, joint moments and muscle activation patterns over the gait cycle. Grey curves and bands indicate the human mean and standard deviation, and green curves indicate DiffNeuSim policies, colour-coded by walking speed. The thick green curve represents the policy walking at <span data-n="walk_speed">1.22</span> m/s. <b>b,</b> Summed root mean square errors (RMSEs) of kinematics, kinetics and muscle activations relative to human data for DiffNeuSim and four biologically inspired control models reported previously (Ton and Song 2026): reflex-based (Song and Geyer 2015), CPG-reflex-based (Ogihara and Yamazaki 2001), muscle-synergy-based (Aoi et al. 2019), and CPG-reflex-synergy-based (Di Russo et al. 2023). Green bars show DiffNeuSim and red bars show the four biologically inspired control models. Lower values indicate closer agreement with human gait. Each bar stacks the RMSEs of individual variables in the order shown in <b>a</b>, from top to bottom.<span class="src">Human data and the four control models’ results: Ton and Song (2026), whose walking reference takes trunk and joint angles from Rose and Gamble (2006), joint moments and ground reaction forces from Camargo et al. (2021), and electromyographic envelopes from Perry and Burnfield (2010).</span></figcaption>
+    </figure>
+    <div class="duo">
+      <figure class="media">
+        <video class="loop" muted playsinline loop preload="none" data-src="media/predictive/walk.mp4" poster="media/predictive/walk.jpg"
+          aria-label="The predictive walking policy walking at a typical speed."></video>
+        <figcaption>The predictive walking policy at a command of <span data-n="walk_cmd">1.3</span> m/s.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Fig. 5 -->
+<section class="sec tint figsec" id="tendons" aria-labelledby="f5-h">
+  <div class="wrap">
+    <p class="kicker">Figure 5</p>
+    <h2 class="hm" id="f5-h">Effects of tendon elasticity on predicted movement</h2>
+    <p class="sum">To investigate the effects of rigid-tendon simplification on predicted movement, we trained walking, sprinting and jumping policies with elastic and rigid tendons using the same task-specific reward settings. At the commanded walking speed of <span data-n="walk_cmd">1.3</span> m/s, the rigid-tendon model took fewer, longer steps than the elastic-tendon model and human walking (cadence <span data-n="cadence_rigid">103</span> against <span data-n="cadence_elastic">117</span> steps/min; stride length <span data-n="stride_rigid">1.44</span> against <span data-n="stride_elastic">1.25</span> m), exhibited altered joint kinematics and greater deviations in kinetics from human walking data, and kept its knee at the extension limit for approximately <span data-n="knee_limit_pct">45</span>% of the gait cycle (a).</p>
+    <p class="sum">The rigid-tendon model reached a lower sprinting speed than the elastic-tendon model (<span data-n="sprint_rigid">5.61</span> versus <span data-n="sprint_elastic">7.22</span> m/s) (b), and replacing elastic with rigid tendons reduced the maximum rise of the centre of mass above standing height from <span data-n="jump_elastic">0.536</span> to <span data-n="jump_rigid">0.413</span> m (best of three runs each) (c).</p>
+    <figure class="pfig">
+      <div class="pfig-plate">
+        <div class="prow">
+          <div style="--f:4.55">
+            <div class="pblock">
+              <p class="ph"><b>a</b>Effects of tendon elasticity on walking gait</p>
+              <a href="media/paper/fig5a.png"><img src="media/paper/fig5a.png" width="1820" height="503" loading="lazy" decoding="async" alt="Panel a: knee and ankle angles and moments and soleus activation over the gait cycle, with elastic and rigid tendons, against human data."></a>
+            </div>
+            <div class="pblock">
+              <p class="ph"><b>b</b>Sprinting with elastic and rigid tendons</p>
+              <a href="media/paper/fig5b.jpg"><img src="media/paper/fig5b.jpg" width="1820" height="570" loading="lazy" decoding="async" alt="Panel b: sprinting with elastic tendons above sprinting with rigid tendons, poses at equal time intervals, the rigid model tinted blue."></a>
+            </div>
+          </div>
+          <div class="pblock tall" style="--f:1.692">
+            <p class="ph"><b>c</b>Vertical jumping with elastic and rigid tendons</p>
+            <a href="media/paper/fig5c.jpg"><img src="media/paper/fig5c.jpg" width="677" height="1121" loading="lazy" decoding="async" alt="Panel c: crouched and apex poses of maximum-height jumps with elastic and rigid tendons, the rigid model tinted blue."></a>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>Fig. 5 | Effects of tendon elasticity on predicted movement.</b> <b>a,</b> Selected kinematics, kinetics and muscle activations during walking with elastic and rigid tendons at the same commanded speed of <span data-n="walk_cmd">1.3</span> m/s, compared with human gait data (grey). <b>b, c,</b> Body configurations during sprinting (<b>b</b>) and maximum-height jumping (<b>c</b>) with elastic and rigid tendons. In <b>b</b>, configurations are shown at equal time intervals and actual spatial positions; in <b>c</b>, the crouched and apex configurations and the rise of the centre of mass above standing height are shown. Models with rigid tendons are tinted blue.<span class="src">Human data in a: the walking reference of Ton and Song (2026), as in Fig. 4.</span></figcaption>
+    </figure>
+    <div class="trio">
+      <figure class="media">
+        <video class="loop" muted playsinline loop preload="none" data-src="media/tendons/walk.mp4" poster="media/tendons/walk.jpg"
+          aria-label="Walking with elastic tendons beside walking with rigid tendons, the rigid model tinted blue."></video>
+        <figcaption><b>a</b> Walking with elastic and rigid tendons (blue).</figcaption>
+      </figure>
+      <figure class="media">
+        <video class="loop" muted playsinline loop preload="none" data-src="media/tendons/sprint.mp4" poster="media/tendons/sprint.jpg"
+          aria-label="Sprinting with elastic tendons beside sprinting with rigid tendons, the rigid model tinted blue and falling behind."></video>
+        <figcaption><b>b</b> Sprinting with elastic and rigid tendons (blue).</figcaption>
+      </figure>
+      <figure class="media">
+        <video class="loop" muted playsinline loop preload="none" data-src="media/tendons/jump.mp4" poster="media/tendons/jump.jpg"
+          aria-label="A maximum-height jump with elastic tendons beside one with rigid tendons, the rigid model tinted blue; faint copies mark each body at the top of its jump while both land."></video>
+        <figcaption><b>c</b> Maximum-height jumps, the best run of each.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Recorded rollouts (the 3D viewer replays recorded results of the paper's policies) -->
+<section class="sec tight rollouts" id="rollouts" aria-labelledby="ro-h">
+  <div class="wrap narrow">
+    <h2 class="sh" id="ro-h">Recorded rollouts</h2>
+    <p>The 3D viewer replays recorded rollouts of the paper’s policies in the browser: the predictive walking and sprinting policies, maximum-height jumping with elastic and rigid tendons, the generalist imitation policy on two held-out clips, and the specialist’s 360° jumping kick. It replays recorded states; it does not simulate.</p>
+    <p><button class="pill" type="button" data-viewer aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9z M2.6 4.9L8 8l5.4-3.1 M8 8v6.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Open the 3D viewer</button></p>
+  </div>
+</section>
+
+<!-- BibTeX (the arXiv fields are placeholders until the preprint is out) -->
+<section class="sec tight tint" id="bibtex" aria-labelledby="bib-h">
+  <div class="wrap narrow">
+    <h2 class="sh" id="bib-h">BibTeX</h2>
+    <div class="code" data-lang="bibtex"><button class="copy-b" type="button" data-copy-from="bib" aria-label="Copy the BibTeX entry">Copy</button><pre id="bib"><code>@article{son2026diffneusim,
+  title         = {DiffNeuSim: A Differentiable Neuromechanical Simulator
+                   for Full-Body Musculoskeletal Motion},
+  author        = {Son, Hyoungseo and Song, Seungmoon},
+  journal       = {arXiv preprint arXiv:XXXX.XXXXX},
+  eprint        = {XXXX.XXXXX},
+  archivePrefix = {arXiv},
+  primaryClass  = {XX.XX},
+  url           = {https://arxiv.org/abs/XXXX.XXXXX},
+  year          = {2026}
+}</code></pre></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="wm">Diff<b>Neu</b>Sim</p>
+    <p>Hyoungseo Son and Seungmoon Song, Northeastern University.</p>
+    <p class="links"><a href="https://github.com/neumovelab/diffneusim">Code</a><a href="https://github.com/neumovelab/diffneusim-experiments">Experiments</a><a href="https://github.com/neumovelab/mujoco-neumove">MuJoCo extension</a><a href="#bibtex">BibTeX</a></p>
+    <p class="fine">Numbers on this page are from the manuscript; <a href="data/numbers.json">data/numbers.json</a> lists each one with its source.</p>
+    <p class="fine">The musculoskeletal bodies on this page, in its figures, videos and 3D viewer, derive from MoBL-ARMS (<a href="https://doi.org/10.1080/10255842.2014.916698">Saul et al. 2015</a>; <a href="https://doi.org/10.1115/1.4043035">McFarland et al. 2019</a>), the ARMS hand and wrist model (<a href="https://doi.org/10.1109/TBME.2022.3217722">McFarland et al. 2023</a>), the full-body gait model of <a href="https://doi.org/10.1109/TBME.2016.2586891">Rajagopal et al. (2016)</a>, the lumbar spine model of <a href="https://doi.org/10.1007/s10237-011-0290-6">Christophy et al. (2012)</a>, MyoSuite and MuscleMimic Models, and are for non-commercial use only. The viewer’s bone meshes are OpenSim geometry (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, © 2013 Stanford University), the 2nd-Hand model’s thorax (MIT, © 2015 Stanford University) and hand and neck bones under the MoBL-ARMS terms, re-encoded for the web. <a href="viewer/data/NOTICE.txt">Notices and licences</a>.</p>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="3D viewer of recorded policy rollouts"></dialog>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
