@@ -22,8 +22,9 @@ python3 -m http.server 8000      # from this folder, then open http://localhost:
 
 | path | what it holds |
 |---|---|
-| `index.html` | the page |
+| `index.html` | the page, with the paper and the software described for search engines (JSON-LD in its head) |
 | `CNAME`, `.nojekyll` | the custom domain, and serving files as they are |
+| `robots.txt`, `sitemap.xml` | for search engines: everything may be crawled; the sitemap lists the page |
 | `assets/css/site.css`, `assets/js/site.js` | styles (light first, dark through `prefers-color-scheme`) and the small script: lazy video loops, reveal on scroll, copy buttons, the film dialog, opening the 3D viewer |
 | `data/numbers.json` | every number the page shows, with what it measures and the paper's figure or section that states it |
 | `media/` | video loops (H.264, muted, with posters and phone variants), the paper figures and the share card (`share/og.jpg`) |

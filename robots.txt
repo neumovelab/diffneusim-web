@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://diffneusim.neumove.org/sitemap.xml
