@@ -230,18 +230,13 @@
    "ref": "Results, Learning muscle-driven movement"
   },
   "walk_train_min": {
-   "value": "17.5",
-   "context": "min to train walking",
+   "value": "18",
+   "context": "min to train walking, approximately",
    "ref": "Results, Task-driven predictive policies for walking and running"
   },
   "run_train_min": {
    "value": "30",
-   "context": "min to train running at 2.9 m/s",
-   "ref": "Results, Task-driven predictive policies for walking and running"
-  },
-  "run_train_speed": {
-   "value": "2.9",
-   "context": "m/s, the running speed whose training time is given",
+   "context": "min to train running",
    "ref": "Results, Task-driven predictive policies for walking and running"
   },
   "reward_candidates": {

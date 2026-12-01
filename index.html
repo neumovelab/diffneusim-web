@@ -72,7 +72,7 @@
     <p class="authors">Hyoungseo Son and Seungmoon Song<span class="dot" aria-hidden="true"></span>Northeastern University</p>
     <div class="cta">
       <span class="cta-pair">
-        <a class="pill dark is-soon" href="#bibtex" aria-describedby="soon-note">Paper <span class="tag">arXiv soon</span></a>
+        <a class="pill dark" href="https://arxiv.org/abs/2611.41579">Paper <span class="tag">arXiv</span></a>
         <a class="pill" href="https://github.com/neumovelab/diffneusim">Code</a>
       </span>
       <span class="cta-pair">
@@ -84,7 +84,6 @@
         <a class="pill" href="#rollouts"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9z M2.6 4.9L8 8l5.4-3.1 M8 8v6.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>3D viewer</a>
       </span>
     </div>
-    <p class="sr-only" id="soon-note">The preprint link will be added on release.</p>
   </div>
   <div class="yt wrap" id="video">
     <!-- The paper video on the lab's YouTube channel, embedded from youtube-nocookie.com in a centred 16:9 frame. -->
@@ -100,7 +99,7 @@
 <section class="sec tight" id="abstract" aria-labelledby="abs-h">
   <div class="wrap narrow abstract">
     <h2 class="sh" id="abs-h">Abstract</h2>
-    <p>Neuromechanical simulation can advance research in human biomechanics and motor control, but detailed models remain computationally expensive. We present DiffNeuSim, a GPU-accelerated differentiable simulator of full-body musculoskeletal dynamics with <span data-n="muscles">356</span> Hill-type muscles, elastic tendons, skeletal dynamics and ground contact. Across <span data-n="worlds">4,096</span> parallel worlds, one RTX 4090 runs simulations at approximately <span data-n="rtf_forward">8,800</span> times real time in aggregate, or <span data-n="rtf_gradient">3,800</span> times with gradients. We used a common gradient-based policy learning algorithm and neural network architecture across all muscle-driven tasks. Imitation policies learned diverse recorded motions from scratch within minutes, and generalist imitation achieved <span data-n="kit_success_best">93.5</span>% success in <span data-n="kit_success_best_min">14.2</span> min, surpassing a model-free reinforcement learning benchmark with an estimated <span data-n="speedup_mm">1,300</span>-fold training speedup while matching its tracking accuracy. Walking and running emerged within <span data-n="walk_train_min">17.5</span>–<span data-n="run_train_min">30</span> min without prescribed gait patterns or engineered control structures, enabling an LLM-assisted search of <span data-n="reward_candidates">42</span> reward settings within half a day. Predictive locomotion reproduced human-like walking kinematics, kinetics and muscle activations, a U-shaped walking cost-of-transport curve, and near-human optimal walking and energetic crossover speeds. Comparisons with rigid-tendon models highlighted the importance of modelling tendon elasticity for predicting walking gait, sprinting speed and jumping height. DiffNeuSim provides an open-source framework for investigating the biomechanical and neural mechanisms of human movement.</p>
+    <p>Neuromechanical simulation can advance research in human biomechanics and motor control, but detailed models remain computationally expensive. We present DiffNeuSim, a GPU-accelerated differentiable simulator of full-body musculoskeletal dynamics with <span data-n="muscles">356</span> Hill-type muscles, elastic tendons, skeletal dynamics and ground contact. Across <span data-n="worlds">4,096</span> parallel worlds, one RTX 4090 runs simulations at approximately <span data-n="rtf_forward">8,800</span> times real time in aggregate, or <span data-n="rtf_gradient">3,800</span> times with gradients. We used a common gradient-based policy learning algorithm and neural network architecture across all muscle-driven tasks. Imitation policies learned diverse recorded motions from scratch within minutes, and generalist imitation achieved <span data-n="kit_success_best">93.5</span>% success in <span data-n="kit_success_best_min">14.2</span> min, surpassing a model-free reinforcement learning benchmark with an estimated <span data-n="speedup_mm">1,300</span>-fold training speedup while matching its tracking accuracy. Walking and running emerged within about <span data-n="walk_train_min">18</span>–<span data-n="run_train_min">30</span> min without prescribed gait patterns or engineered control structures, enabling an LLM-assisted search of <span data-n="reward_candidates">42</span> reward settings within half a day. Predictive locomotion reproduced human-like walking kinematics, kinetics and muscle activations, a U-shaped walking cost-of-transport curve, and near-human optimal walking and energetic crossover speeds. Comparisons with rigid-tendon models highlighted the importance of modelling tendon elasticity for predicting walking gait, sprinting speed and jumping height. DiffNeuSim provides an open-source framework for investigating the biomechanical and neural mechanisms of human movement.</p>
   </div>
 </section>
 
@@ -223,7 +222,7 @@
   <div class="wrap">
     <p class="kicker">Figure 3</p>
     <h2 class="hm" id="f3-h">Task-driven predictive walking and running</h2>
-    <p class="sum">Gradient-based policy learning in DiffNeuSim produced sustained walking and running across a range of speeds without engineered control structures or prescribed gait patterns. On one RTX 4090, training with the selected walking reward took about <span data-n="walk_train_min">17.5</span> min and training a running policy at <span data-n="run_train_speed">2.9</span> m/s about <span data-n="run_train_min">30</span> min; the walking policy shown was trained with the same reward on one GPU of a computing cluster. The reward weights were explored through an LLM-assisted heuristic search of <span data-n="reward_candidates">42</span> candidates; keeping the selected reward settings fixed, policies were trained at commanded speeds from <span data-n="speed_cmd_lo">0.7</span> to <span data-n="speed_cmd_hi">4.0</span> m/s with multiple random seeds.</p>
+    <p class="sum">Gradient-based policy learning in DiffNeuSim produced sustained walking and running across a range of speeds without engineered control structures or prescribed gait patterns. Training on one RTX 4090 took approximately <span data-n="walk_train_min">18</span> min for walking and <span data-n="run_train_min">30</span> min for running; the walking policy shown was trained with the same reward on one GPU of a computing cluster. The reward weights were explored through an LLM-assisted heuristic search of <span data-n="reward_candidates">42</span> candidates; keeping the selected reward settings fixed, policies were trained at commanded speeds from <span data-n="speed_cmd_lo">0.7</span> to <span data-n="speed_cmd_hi">4.0</span> m/s with multiple random seeds.</p>
     <p class="sum">Walking emerged over a speed range of <span data-n="walk_range">0.63–2.13</span> m/s, and running and running-like gaits over <span data-n="run_range">1.65–3.16</span> m/s (a). A quadratic fit to the minimum walking cost of transport predicted an energetically optimal walking speed of <span data-n="cot_opt">1.61</span> m/s, somewhat faster than typical preferred human walking speeds, and the walking and running fits intersected at <span data-n="cot_cross">2.15</span> m/s, near the typical human walk-to-run transition speed. At higher speeds, policies exhibited running with flight phases, reaching <span data-n="run_flight_max">4.86</span> m/s with a minor modification to the reward.</p>
     <figure class="pfig single">
       <div class="pfig-plate">
@@ -336,7 +335,7 @@
   </div>
 </section>
 
-<!-- BibTeX (the arXiv fields are placeholders until the preprint is out) -->
+<!-- BibTeX (arXiv:2611.41579) -->
 <section class="sec tight tint" id="bibtex" aria-labelledby="bib-h">
   <div class="wrap narrow">
     <h2 class="sh" id="bib-h">BibTeX</h2>
@@ -344,11 +343,11 @@
   title         = {DiffNeuSim: A Differentiable Neuromechanical Simulator
                    for Full-Body Musculoskeletal Motion},
   author        = {Son, Hyoungseo and Song, Seungmoon},
-  journal       = {arXiv preprint arXiv:XXXX.XXXXX},
-  eprint        = {XXXX.XXXXX},
+  journal       = {arXiv preprint arXiv:2611.41579},
+  eprint        = {2611.41579},
   archivePrefix = {arXiv},
-  primaryClass  = {XX.XX},
-  url           = {https://arxiv.org/abs/XXXX.XXXXX},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2611.41579},
   year          = {2026}
 }</code></pre></div>
   </div>
@@ -360,7 +359,7 @@
   <div class="wrap">
     <p class="wm">Diff<b>Neu</b>Sim</p>
     <p>Hyoungseo Son and Seungmoon Song, Northeastern University.</p>
-    <p class="links"><a href="https://github.com/neumovelab/diffneusim">Code</a><a href="https://github.com/neumovelab/diffneusim-experiments">Experiments</a><a href="https://github.com/neumovelab/mujoco-neumove">MuJoCo extension</a><a href="#bibtex">BibTeX</a></p>
+    <p class="links"><a href="https://arxiv.org/abs/2611.41579">Paper</a><a href="https://github.com/neumovelab/diffneusim">Code</a><a href="https://github.com/neumovelab/diffneusim-experiments">Experiments</a><a href="https://github.com/neumovelab/mujoco-neumove">MuJoCo extension</a><a href="#bibtex">BibTeX</a></p>
     <p class="fine">Numbers on this page are from the manuscript; <a href="data/numbers.json">data/numbers.json</a> lists each one with its source.</p>
     <p class="fine">The musculoskeletal bodies on this page, in its figures, videos and 3D viewer, derive from MoBL-ARMS (<a href="https://doi.org/10.1080/10255842.2014.916698">Saul et al. 2015</a>; <a href="https://doi.org/10.1115/1.4043035">McFarland et al. 2019</a>), the ARMS hand and wrist model (<a href="https://doi.org/10.1109/TBME.2022.3217722">McFarland et al. 2023</a>), the full-body gait model of <a href="https://doi.org/10.1109/TBME.2016.2586891">Rajagopal et al. (2016)</a>, the lumbar spine model of <a href="https://doi.org/10.1007/s10237-011-0290-6">Christophy et al. (2012)</a>, MyoSuite and MuscleMimic Models, and are for non-commercial use only. The viewer’s bone meshes are OpenSim geometry (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, © 2013 Stanford University), the 2nd-Hand model’s thorax (MIT, © 2015 Stanford University) and hand and neck bones under the MoBL-ARMS terms, re-encoded for the web. <a href="viewer/data/NOTICE.txt">Notices and licences</a>.</p>
   </div>

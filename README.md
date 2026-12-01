@@ -44,6 +44,4 @@ python3 tools/check_numbers.py --sync     # after numbers.json changes, rewrite 
 
 ## Placeholders
 
-- Paper: the arXiv link (the Paper button points to the BibTeX entry for now).
-- BibTeX: the arXiv fields (`XXXX.XXXXX`, `XX.XX`) are placeholders.
 - Checkpoints: the paper's trained policies follow as a download.
